@@ -33,7 +33,7 @@ export function Contact() {
       setTelefone('');
       setMensagem('');
     } else {
-      setErro(res.error ?? t.form.errGeneric);
+      setErro(t.form.errGeneric);
     }
   };
 
