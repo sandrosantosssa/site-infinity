@@ -2,10 +2,26 @@ node_modules
 dist
 dist-ssr
 *.local
-.env
-.env.*
+.env*
+*.env
 !.env.example
 .DS_Store
 .vercel
 
 *.tsbuildinfo
+
+# Credenciais e exportações: nunca versionar
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+env.txt
+*.sql
+!supabase/**/*.sql
+*.zip
+*.bak

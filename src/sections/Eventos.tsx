@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Calendar, Play, X, ImageIcon, ChevronLeft, ChevronRight, Images } from 'lucide-react';
-import { listEventos, toEmbedUrl, type Evento } from '@/services/content.service';
+import { listEventos, type Evento } from '@/services/content.service';
+import { toEmbedUrl } from '@/lib/embed';
 import { hasSupabase } from '@/lib/supabase';
 import { eventosEstaticos } from '@/lib/eventosEstaticos';
 import { useT, useLang } from '@/i18n/LangContext';

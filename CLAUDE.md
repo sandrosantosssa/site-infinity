@@ -40,6 +40,12 @@ Vite, React 19, TypeScript, Tailwind v4. Funções da Vercel em `api/`. Resend p
 - Formulário: `api/contact.ts`; só confirma se salvou no Supabase ou enviou o e-mail
 - Notícias (RSS): `api/news.ts`
 
+## Segurança
+
+- `npm test` roda os testes de `tests/seguranca.test.ts` e o `npm audit`; deve ficar todo verde antes do commit.
+- Cabeçalhos e CSP ficam em `vercel.json`. Novo script, fonte, vídeo incorporado ou API externa precisa entrar na CSP, senão o navegador bloqueia.
+- Limites do formulário: iguais em `api/contact.ts`, `src/sections/Contact.tsx` e `supabase/schema.sql`.
+
 ## Eventos
 
 Cada pasta em `src/assets/eventos/<Nome>/` vira um evento; prefixo `01 - ` ordena. A pasta `a Infinity` é institucional.
