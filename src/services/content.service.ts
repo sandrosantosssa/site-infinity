@@ -78,6 +78,8 @@ export interface ContatoInput {
   email: string;
   telefone?: string;
   mensagem: string;
+  /** Campo-armadilha contra robôs; sempre vazio em envios reais. */
+  confirmacao_extra?: string;
 }
 
 /** Envia o formulário de contato (Vercel Function). */
@@ -97,26 +99,5 @@ export async function enviarContato(input: ContatoInput): Promise<{ ok: boolean;
     return { ok: true };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : 'Erro de rede' };
-  }
-}
-
-/** Converte URL do YouTube/Vimeo em URL de embed. */
-export function toEmbedUrl(url: string): string | null {
-  try {
-    const u = new URL(url);
-    if (u.hostname.includes('youtube.com')) {
-      const v = u.searchParams.get('v');
-      if (v) return `https://www.youtube.com/embed/${v}`;
-    }
-    if (u.hostname === 'youtu.be') {
-      return `https://www.youtube.com/embed${u.pathname}`;
-    }
-    if (u.hostname.includes('vimeo.com')) {
-      const id = u.pathname.split('/').filter(Boolean)[0];
-      if (id) return `https://player.vimeo.com/video/${id}`;
-    }
-    return url;
-  } catch {
-    return null;
   }
 }

@@ -7,7 +7,7 @@ export interface NewsItem {
 }
 
 // Notícias de exemplo (preview local sem a função serverless).
-const DEMO_NEWS: NewsItem[] = [
+const demoNews = (): NewsItem[] => [
   {
     title: 'Inteligência artificial transforma o desenvolvimento de software',
     link: 'https://www.tecmundo.com.br/',
@@ -31,16 +31,23 @@ const DEMO_NEWS: NewsItem[] = [
   },
 ];
 
-/** Busca as notícias via função serverless. Em preview (dev), usa exemplos. */
+/** Exemplos só no servidor local; em produção, a seção some se não houver notícias. */
+const SEM_NOTICIAS: NewsItem[] = import.meta.env.DEV ? demoNews() : [];
+
+const ehHttps = (u: unknown): u is string => typeof u === 'string' && /^https:\/\//i.test(u);
+
+/** Busca as notícias via função serverless. */
 export async function listNoticias(): Promise<NewsItem[]> {
   try {
     const resp = await fetch('/api/news');
     const ct = resp.headers.get('content-type') ?? '';
-    if (!ct.includes('application/json')) return DEMO_NEWS; // dev sem função
+    if (!ct.includes('application/json')) return SEM_NOTICIAS; // dev sem função
     const body = (await resp.json()) as { items?: NewsItem[] };
-    const items = body.items ?? [];
-    return items.length ? items : DEMO_NEWS;
+    const items = (body.items ?? [])
+      .filter((n) => ehHttps(n.link))
+      .map((n) => ({ ...n, image: ehHttps(n.image) ? n.image : null }));
+    return items.length ? items : SEM_NOTICIAS;
   } catch {
-    return DEMO_NEWS;
+    return SEM_NOTICIAS;
   }
 }

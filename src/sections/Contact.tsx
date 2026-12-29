@@ -12,6 +12,7 @@ export function Contact() {
   const [email, setEmail] = useState('');
   const [telefone, setTelefone] = useState('');
   const [mensagem, setMensagem] = useState('');
+  const [armadilha, setArmadilha] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -24,7 +25,13 @@ export function Contact() {
       return;
     }
     setSending(true);
-    const res = await enviarContato({ nome, email, telefone, mensagem });
+    const res = await enviarContato({
+      nome,
+      email,
+      telefone,
+      mensagem,
+      confirmacao_extra: armadilha,
+    });
     setSending(false);
     if (res.ok) {
       setSent(true);
@@ -33,7 +40,7 @@ export function Contact() {
       setTelefone('');
       setMensagem('');
     } else {
-      setErro(res.error ?? t.form.errGeneric);
+      setErro(t.form.errGeneric);
     }
   };
 
@@ -117,9 +124,21 @@ export function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3">
+                  {/* Campo-armadilha contra robôs: invisível e fora da navegação. */}
+                  <input
+                    type="text"
+                    name="confirmacao_extra"
+                    className="hidden"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={armadilha}
+                    onChange={(e) => setArmadilha(e.target.value)}
+                  />
                   <input
                     className={field}
-                    placeholder={t.form.name}
+                    maxLength={120}
+                      placeholder={t.form.name}
                     value={nome}
                     onChange={(e) => setNome(e.target.value)}
                     disabled={sending}
@@ -128,6 +147,7 @@ export function Contact() {
                     <input
                       type="email"
                       className={field}
+                      maxLength={254}
                       placeholder={t.form.email}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -135,6 +155,7 @@ export function Contact() {
                     />
                     <input
                       className={field}
+                      maxLength={40}
                       placeholder={t.form.phone}
                       value={telefone}
                       onChange={(e) => setTelefone(e.target.value)}
@@ -144,7 +165,8 @@ export function Contact() {
                   <textarea
                     className={`${field} resize-none`}
                     rows={4}
-                    placeholder={t.form.message}
+                    maxLength={5000}
+                      placeholder={t.form.message}
                     value={mensagem}
                     onChange={(e) => setMensagem(e.target.value)}
                     disabled={sending}
